@@ -1,8 +1,7 @@
 import matter from 'gray-matter'
 
-const modules = import.meta.glob('/content/writeups/*.md', {
-  query: '?raw',
-  import: 'default'
+const modules = import.meta.glob('../../content/writeups/*.md', {
+  as: 'raw'
 })
 
 export async function getAllWriteups() {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import MetaTags from '../components/MetaTags'
@@ -74,7 +73,6 @@ export default function WriteupPage() {
 
       <section className="post-body">
         <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
           components={{
             a: ({ node, ...props }) => <a {...props} target="_blank" rel="noreferrer" />,
             img: ({ node, ...props }) => <img {...props} loading="lazy" />,

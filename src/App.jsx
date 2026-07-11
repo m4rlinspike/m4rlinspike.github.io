@@ -10,7 +10,7 @@ export default function App() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<AboutPage />} />
         <Route path="/vault" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/writeups/:slug" element={<WriteupPage />} />
