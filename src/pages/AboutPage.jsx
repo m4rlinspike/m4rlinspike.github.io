@@ -1,17 +1,5 @@
 import React from 'react'
 import MetaTags from '../components/MetaTags'
-
-const interests = [
-  'Defensive Security',
-  'Detection Engineering',
-  'DFIR',
-  'Threat Hunting',
-  'Malware Analysis',
-  'Reverse Engineering',
-  'Incident Response',
-  'OSINT'
-]
-
 export default function AboutPage() {
   return (
     <section className="page page-about">
@@ -22,22 +10,14 @@ export default function AboutPage() {
 
         <div className="about-copy">
           <p className="page-intro">This archive was not built to impress. It exists to record.</p>
-          <h1>Marlin Spike</h1>
-          <p className="role">Researcher · Analyst · Quiet observer</p>
+          <h1>Marlinspikee</h1>
           <p>
-            The entries here are notes, investigations, and field observations gathered in the course of
-            defensive work and incident review. The voice is sparse because the record is meant to be read
-            without distraction.
+            Hello, friend. You don’t know me, but I know you, your patterns, your 3am searches, the mask you wear. I'm not a hacker. I'm a mirror. I'm not sorry.
+            
           </p>
           <p>
-            The interests are narrow, deliberate, and documented in the same tone as the rest of the archive.
+            Well if ur smart enough, then u can find the hidden exploits holoheeeheee!!
           </p>
-
-          <ul className="interest-list">
-            {interests.map((interest) => (
-              <li key={interest}>{interest}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
