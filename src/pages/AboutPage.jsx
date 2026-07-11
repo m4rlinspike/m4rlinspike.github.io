@@ -9,7 +9,6 @@ export default function AboutPage() {
         <img className="profile-photo" src="/dp.jpg" alt="A monochrome portrait of the archive owner" />
 
         <div className="about-copy">
-          <p className="page-intro">This archive was not built to impress. It exists to record.</p>
           <h1>Marlinspikee</h1>
           <p>
             Hello, friend. You don’t know me, but I know you, your patterns, your 3am searches, the mask you wear. I'm not a hacker. I'm a mirror. I'm not sorry.
