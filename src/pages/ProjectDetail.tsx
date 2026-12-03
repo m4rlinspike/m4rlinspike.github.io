@@ -9,15 +9,15 @@ export default function ProjectDetail() {
   const p = projects.find((p) => p.slug === slug);
   if (!p) return <Navigate to="/" replace />;
 
-  const title = `${p.name} — Case Study · Marlinspike`;
+  const title = "m4rlinspike";
 
   return (
     <article className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 md:py-24">
       <Helmet>
         <title>{title}</title>
-        <meta name="description" content={p.tagline} />
-        <meta property="og:title" content={`${p.name} — Case Study`} />
-        <meta property="og:description" content={p.tagline} />
+        <meta name="description" content="Loose experiments from a quiet corner of the internet." />
+        <meta property="og:title" content="m4rlinspike" />
+        <meta property="og:description" content="Loose experiments from a quiet corner of the internet." />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`/projects/${p.slug}`} />
         <link rel="canonical" href={`/projects/${p.slug}`} />
@@ -100,7 +100,7 @@ export default function ProjectDetail() {
       <Block label="Skills Demonstrated">
         <div className="flex flex-wrap gap-1.5">
           {p.skills.map((s: string) => (
-            <span key={s} className="rounded-full border border-gray-700 bg-transparent px-2.5 py-1 text-xs text-gray-400">
+            <span key={s} className="rounded-full border border-border bg-transparent px-2.5 py-1 text-xs text-muted-foreground">
               {s}
             </span>
           ))}

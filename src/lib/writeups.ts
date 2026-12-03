@@ -2,7 +2,7 @@ type RawWriteupModule = Record<string, string>;
 
 export type WriteupMetadata = {
   title: string;
-  date: string;
+  date?: string;
   category: string;
   tags: string[];
   cover?: string;
@@ -18,7 +18,7 @@ export type Writeup = WriteupMetadata & {
 };
 
 function getCategoryFromPath(path: string): WriteupCategorySlug {
-  const match = path.match(/writeups\/([^\/]+)\//i);
+  const match = path.match(/writeups\/([^/]+)\//i);
   if (!match) return "general";
 
   const folder = match[1].toLowerCase();
@@ -133,8 +133,15 @@ function normalizeCategory(category: unknown): WriteupCategorySlug {
   const normalized = raw.toLowerCase().replace(/\s+/g, "");
 
   if (normalized === "ctf") return "ctf";
-  if (normalized === "hackthebox" || normalized === "htb" || normalized === "hacktheboxwriteup" || normalized === "hack the box") return "htb";
-  if (normalized === "tryhackme" || normalized === "thm" || normalized === "try hack me") return "thm";
+  if (
+    normalized === "hackthebox" ||
+    normalized === "htb" ||
+    normalized === "hacktheboxwriteup" ||
+    normalized === "hack the box"
+  )
+    return "htb";
+  if (normalized === "tryhackme" || normalized === "thm" || normalized === "try hack me")
+    return "thm";
 
   return raw.toLowerCase().replace(/\s+/g, "-");
 }
@@ -143,10 +150,12 @@ function parseWriteupModule(path: string, content: string): Writeup {
   const slug = path.split("/").pop()?.replace(/\.md$/, "") ?? "";
   const { attributes, body } = parseFrontmatter(content);
 
-  const title = attributes.title ? String(attributes.title) : slug.replace(/-|_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
-  const dateString = attributes.date ? String(attributes.date) : new Date().toISOString();
-  const date = new Date(dateString);
-  const formattedDate = Number(date) ? date.toISOString() : new Date().toISOString();
+  const title = attributes.title
+    ? String(attributes.title)
+    : slug.replace(/-|_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  const dateString = attributes.date ? String(attributes.date) : undefined;
+  const date = dateString ? new Date(dateString) : undefined;
+  const formattedDate = date && !Number.isNaN(date.getTime()) ? date.toISOString() : undefined;
 
   const folderCategory = getCategoryFromPath(path);
   const category =
@@ -174,12 +183,13 @@ function parseWriteupModule(path: string, content: string): Writeup {
 
 const rawWriteups = import.meta.glob("../writeups/**/*.md", {
   eager: true,
-  as: "raw",
+  query: "?raw",
+  import: "default",
 }) as RawWriteupModule;
 
 export const writeups: Writeup[] = Object.entries(rawWriteups)
   .map(([path, content]) => parseWriteupModule(path, content))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0));
 
 export const writeupCategories = [
   "All",
@@ -187,11 +197,11 @@ export const writeupCategories = [
 ];
 
 export const writeupBySlug = Object.fromEntries(
-  writeups.map((post) => [post.slug.toLowerCase(), post])
+  writeups.map((post) => [post.slug.toLowerCase(), post]),
 );
 
 export const writeupByCategoryAndSlug = Object.fromEntries(
-  writeups.map((post) => [`${post.category}/${post.slug.toLowerCase()}`, post])
+  writeups.map((post) => [`${post.category}/${post.slug.toLowerCase()}`, post]),
 );
 
 /** Remove the leading markdown H1 when the article header already shows the title. */

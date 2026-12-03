@@ -14,7 +14,7 @@ function getCategorySlug(category: string) {
 const blockCodeClass =
   "writeup-code-block my-3 overflow-x-auto rounded-lg border border-border bg-surface-elevated p-3 font-mono text-[11px] leading-relaxed text-foreground/85 sm:my-4 sm:p-4 sm:text-[13px]";
 const inlineCodeClass =
-  "rounded bg-surface-elevated px-1 py-0.5 font-mono text-[11px] text-primary sm:text-[13px]";
+  "rounded bg-surface-elevated px-1 py-0.5 font-mono text-[11px] text-foreground sm:text-[13px]";
 
 export default function WriteupDetail() {
   const { category: categoryParam, slug } = useParams();
@@ -42,7 +42,7 @@ export default function WriteupDetail() {
   return (
     <article className="writeup-article mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 md:py-20">
       <Helmet>
-        <title>{post.title} — Marlinspike</title>
+        <title>m4rlinspike</title>
         <meta name="description" content={post.excerpt} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
@@ -59,7 +59,7 @@ export default function WriteupDetail() {
       </Link>
 
       <header className="mt-4 md:mt-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary sm:text-[11px]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:text-[11px]">
           {post.category}
         </p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold leading-tight tracking-tight sm:mt-2 sm:text-3xl md:text-4xl">
@@ -67,11 +67,13 @@ export default function WriteupDetail() {
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted-foreground sm:mt-3 sm:text-xs">
           <span>
-            {new Date(post.date).toLocaleDateString(undefined, {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
+            {post.date
+              ? new Date(post.date).toLocaleDateString(undefined, {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })
+              : "date not recorded"}
           </span>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3 w-3" /> {post.readingMinutes} min read
@@ -128,7 +130,7 @@ export default function WriteupDetail() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary underline underline-offset-2 hover:text-foreground"
+                className="text-foreground underline decoration-primary underline-offset-2 hover:decoration-foreground"
               >
                 {children}
               </a>
@@ -148,7 +150,7 @@ export default function WriteupDetail() {
             ),
             thead: ({ children }) => <thead className="bg-surface-elevated">{children}</thead>,
             th: ({ children }) => (
-              <th className="px-2 py-1 text-left text-[10px] font-mono text-primary sm:text-[12px]">
+              <th className="px-2 py-1 text-left text-[10px] font-mono text-foreground sm:text-[12px]">
                 {children}
               </th>
             ),

@@ -1,34 +1,15 @@
 export const profile = {
-  name: "Marlinspike",
-  fullName: "Marlinspike",
-  title: "Security Researcher · Vulnerability Assessment · Digital Forensics",
-  location: "Bengaluru, India",
+  name: "m4rlinspike",
+  title: "student",
   email: "marlinspikee@proton.me",
-  phone: "+91 9342236718",
   summary:
-    "Security researcher focused on vulnerability assessment, malware analysis, and digital forensics. I build small tools, document findings clearly, and study attacker tradecraft so my research is practical and repeatable.",
-  shortBio:
-    "Security researcher developing hands-on skills in vulnerability assessment, malware analysis, and digital forensics through labs, CTFs, and open-source tooling.",
+    "Student by day. Something else by night.",
+  shortBio: "A quiet corner of the internet.",
   links: {
     github: "https://github.com/m4rlinspike",
-    linkedin: "https://www.linkedin.com/in/m4rlinspike",
-    bugcrowd: "https://bugcrowd.com/h/m4rlinspike",
-    hackerone: "https://hackerone.com/m4rlinspike",
-    tryhackme: "https://tryhackme.com/p/m4rlinspike",
-    hackthebox: "https://app.hackthebox.com/profile/m4rlinspike",
-    writeups: "https://m4rlinspike.github.io",
     email: "mailto:marlinspikee@proton.me",
   },
 };
-
-export const recruiterSnapshot = [
-  { label: "Research Focus", value: "Vulnerability assessment and technical analysis" },
-  { label: "Linux Experience", value: "Daily-driver Linux, shell, system internals" },
-  { label: "Malware & Forensics", value: "Behavior analysis, evidence handling, artifact review" },
-  { label: "Documentation Skills", value: "Case-study writeups, structured findings" },
-  { label: "Open Source Contributions", value: "Public tooling, writeups, lab artifacts" },
-  { label: "Automation", value: "Python & Bash utilities for repeatable tasks" },
-];
 
 export type Project = {
   slug: string;
@@ -1665,62 +1646,3 @@ export const skills = {
     "Memory & Disk Basics",
   ],
 };
-
-export const certifications = [
-  "Android Bug Bounty Hunting — EC-Council",
-  "BASH Training — IIT Bombay",
-];
-
-export const education = [
-  {
-    school: "PSG College of Technology, Coimbatore",
-    degree: "B.E. Electronics and Communication Engineering",
-    period: "Aug 2023 – May 2027 (Expected)",
-  },
-];
-
-export const experience = [
-  {
-    role: "Bug Bounty & Vulnerability Researcher",
-    company: "Bugcrowd",
-    location: "Remote",
-    period: "May 2026 – Present",
-    current: true,
-    bullets: [
-      "Perform independent vulnerability research on production web applications, identifying and responsibly disclosing flaws through Bug Bounty and VDP channels.",
-      "Design structured reconnaissance and manual testing methodologies to validate findings before submission and reduce false positives.",
-      "Document root-cause analysis for each finding using coordinated disclosure practices followed by enterprise security teams.",
-    ],
-  },
-  {
-    role: "Summer Intern",
-    company: "Wimera Systems",
-    location: "Bengaluru (Onsite)",
-    period: "May 2026 – Jun 2026",
-    bullets: [
-      "Built and validated Modbus RTU and TCP/IP communication layers between industrial devices and software systems, supporting 32+ concurrent connections with sub-200ms latency.",
-      "Shipped 2+ C# (.NET) tools for protocol validation and device communication testing, reducing manual troubleshooting time.",
-      "Debugged 50+ protocol and system-level failures across a distributed set of connected devices.",
-    ],
-  },
-  {
-    role: "Machine Learning Intern",
-    company: "SaiKet Systems",
-    location: "Remote",
-    period: "Jan 2026 – Feb 2026",
-    bullets: [
-      "Applied ML techniques for classification and anomaly detection on security-related datasets, including preprocessing and model optimization.",
-      "Documented experimental workflows for reproducibility and tuned classification and anomaly-detection workflows to improve accuracy.",
-    ],
-  },
-  {
-    role: "Security Intern",
-    company: "InLighnX Global Pvt. Ltd.",
-    location: "Remote",
-    period: "Oct 2025 – Dec 2025",
-    bullets: [
-      "Completed structured training in offensive and defensive security methodologies, then built Python automation tools for authentication testing and file protection.",
-      "Applied MD5/SHA hashing and password-cracking techniques to evaluate real-world credential handling weaknesses.",
-    ],
-  },
-];

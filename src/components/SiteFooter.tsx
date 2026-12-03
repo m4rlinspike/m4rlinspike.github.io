@@ -1,6 +1,6 @@
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-[#000000]">
+    <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 md:py-6">
         <div>
           <div>

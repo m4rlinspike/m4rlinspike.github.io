@@ -8,7 +8,7 @@ const categoryLabels: Record<typeof categories[number], string> = {
   hackthebox: "HackTheBox",
   tryhackme: "TryHackMe",
   cyberdefenders: "CyberDefenders",
-  hacks: "Hacks",
+  hacks: "Bored at 3am",
 };
 
 const categoryDescriptions: Record<typeof categories[number], string> = {
@@ -16,7 +16,7 @@ const categoryDescriptions: Record<typeof categories[number], string> = {
   hackthebox: "Browse HackTheBox writeups for exploitation, privilege escalation, and lab analysis.",
   tryhackme: "Browse TryHackMe writeups for defensive analysis, web labs, and practical exercises.",
   cyberdefenders: "Browse CyberDefenders writeups covering malware analysis, threat research, and artifact investigation.",
-  hacks: "Technical hacks, experiments, and misc security notes.",
+  hacks: "Casual notes for the hours when sleep is a distant concept.",
 };
 
 function getCategoryLabel(category: string) {
@@ -36,7 +36,7 @@ export default function WriteupsLanding() {
           <Link
             key={category}
             to={`/writeups/${category}`}
-            className="group flex flex-col justify-start overflow-hidden rounded-3xl border border-white/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:bg-surface-elevated/40 hover:text-primary"
+            className="group flex flex-col justify-start overflow-hidden rounded-3xl border border-border p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:bg-surface-elevated/40"
           >
             <div>
               <p className="text-xs uppercase tracking-[0.26em] text-muted-foreground">{categoryLabels[category]}</p>
@@ -56,7 +56,7 @@ export default function WriteupsLanding() {
           <Link
             key={category}
             to={`/writeups/${category}`}
-            className="group flex items-start justify-between gap-3 overflow-hidden rounded-lg border border-white/10 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface-elevated/40"
+            className="group flex items-start justify-between gap-3 overflow-hidden rounded-lg border border-border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface-elevated/40"
           >
             <div className="min-w-0 flex-1">
               <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">{categoryLabels[category]}</p>

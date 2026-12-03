@@ -3,7 +3,7 @@ import type {} from "@tanstack/react-start";
 
 const BASE_URL = "";
 
-const staticPaths = ["/", "/projects", "/writeups", "/resume", "/about", "/contact"];
+const staticPaths = ["/", "/projects", "/writeups", "/about", "/contact"];
 const projectSlugs = ["deadpixel", "redroid-ai", "pubot"];
 const postSlugs = [
   "triaging-suspicious-apks-fast",

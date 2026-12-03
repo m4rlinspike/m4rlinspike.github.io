@@ -60,13 +60,13 @@ export default function WriteupsPage() {
   return (
     <>
       <Helmet>
-        <title>{`${selectedCategoryLabel} — Vulnerability & Security Research Notes`}</title>
+        <title>m4rlinspike</title>
         <meta
           name="description"
-          content={`${selectedCategoryLabel} and walkthroughs covering challenge solutions, exploitation, and analysis.`}
+          content="Fragments from the lab. Read carefully."
         />
-        <meta property="og:title" content={`${selectedCategoryLabel} — Marlinspike`} />
-        <meta property="og:description" content={`${selectedCategoryLabel} and notes.`} />
+        <meta property="og:title" content="m4rlinspike" />
+        <meta property="og:description" content="Fragments from the lab. Read carefully." />
         <meta property="og:url" content={`/writeups/${selectedCategory}`} />
         <link rel="canonical" href={`/writeups/${selectedCategory}`} />
       </Helmet>
@@ -106,7 +106,7 @@ export default function WriteupsPage() {
 
               <div className="flex flex-1 flex-col gap-2.5 p-4 sm:gap-4 sm:p-5 lg:p-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-gray-700 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-gray-400 sm:py-1 sm:text-[10px] sm:tracking-[0.2em]">
+                  <span className="rounded-full border border-border px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-muted-foreground sm:py-1 sm:text-[10px] sm:tracking-[0.2em]">
                     {getCategoryLabel(post.category)}
                   </span>
                 </div>
@@ -121,7 +121,15 @@ export default function WriteupsPage() {
                 </div>
 
                 <div className="mt-auto flex items-center justify-between pt-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[11px] sm:tracking-[0.2em]">
-                  <span>{new Date(post.date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
+                  <span>
+                    {post.date
+                      ? new Date(post.date).toLocaleDateString(undefined, {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })
+                      : "date not recorded"}
+                  </span>
                   <span>{post.readingMinutes} min read</span>
                 </div>
               </div>
