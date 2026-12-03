@@ -7,7 +7,7 @@ import {
   education,
   experience,
 } from "@/data/portfolio";
-import { Download, Mail, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin, Github } from "lucide-react";
 
 export default function ResumePage() {
   return (
@@ -38,15 +38,6 @@ export default function ResumePage() {
         description={profile.shortBio}
       >
         <div className="mb-10 flex flex-wrap gap-3">
-          <a
-            href={profile.links.resume}
-            download
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 glow-primary"
-          >
-            <Download className="h-4 w-4" />
-            Download PDF
-          </a>
-
           <a
             href={profile.links.email}
             className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-4 py-2.5 text-sm hover:bg-surface-elevated"

@@ -18,7 +18,6 @@ export const profile = {
     hackthebox: "https://app.hackthebox.com/profile/m4rlinspike",
     writeups: "https://m4rlinspike.github.io",
     email: "mailto:marlinspikee@proton.me",
-    resume: "/resume.pdf",
   },
 };
 

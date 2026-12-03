@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Download, Menu, X, Shield } from "lucide-react";
+import { Menu, X, Shield } from "lucide-react";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -94,15 +94,6 @@ export function SiteHeader() {
               </a>
             ))}
 
-            <a
-              href="/resume.pdf"
-              download
-              aria-label="Download resume"
-              title="Download resume"
-              className="ml-1 grid h-7 w-7 place-items-center rounded-md bg-primary text-primary-foreground transition duration-200 hover:-translate-y-0.5 hover:opacity-90"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </div>
 
           <button
@@ -147,13 +138,6 @@ export function SiteHeader() {
                 ))}
               </div>
 
-              <a
-                href="/resume.pdf"
-                download
-                className="mt-2 inline-flex items-center justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"
-              >
-                Download Resume
-              </a>
             </nav>
           </div>
         )}

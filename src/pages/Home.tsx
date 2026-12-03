@@ -7,7 +7,6 @@ import { TerminalCard } from "@/components/TerminalCard";
 import { certifications, experience, profile, recruiterSnapshot } from "@/data/portfolio";
 import {
   ArrowRight,
-  Download,
   Mail,
   Github,
   Linkedin,
@@ -118,9 +117,6 @@ export default function Home() {
                 <Link to="/writeups" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl amoled-flat-button px-5 py-3 text-sm font-semibold sm:w-auto">
                   View Writeups <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a href={profile.links.resume} download className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface/80 px-5 py-3 text-sm font-medium sm:w-auto">
-                  <Download className="h-4 w-4" /> Download Resume
-                </a>
                 <Link to="/contact" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface/80 px-5 py-3 text-sm font-medium sm:w-auto">
                   Get in touch <Mail className="h-4 w-4" />
                 </Link>
@@ -230,13 +226,10 @@ export default function Home() {
                 Looking for a research-minded security collaborator?
               </h2>
               <p className="mt-2 text-sm text-muted-foreground md:text-base">
-                Resume, writeups, and project deep-dives are one click away.
+                Writeups and project deep-dives are one click away.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={profile.links.resume} download className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 glow-primary">
-                <Download className="h-4 w-4" /> Resume (PDF)
-              </a>
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-4 py-2.5 text-sm hover:bg-surface-elevated">
                 <Mail className="h-4 w-4" /> Get in touch
               </Link>

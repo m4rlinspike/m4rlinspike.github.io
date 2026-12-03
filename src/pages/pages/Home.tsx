@@ -7,7 +7,6 @@ import { mobileExploreSections } from "@/components/mobile/mobile-nav";
 import { profile, recruiterSnapshot } from "@/data/portfolio";
 import {
   ArrowRight,
-  Download,
   Mail,
   Github,
   Linkedin,
@@ -103,9 +102,6 @@ export default function Home() {
   <Link to="/projects" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-[#000000] px-5 py-3 text-sm font-semibold text-muted-foreground transition hover:border-primary hover:text-white active:scale-[0.98] glow-primary sm:w-auto sm:rounded-md sm:py-2.5">
     View Projects <ArrowRight className="h-4 w-4" />
   </Link>
-  <a href={profile.links.resume} download className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface/60 px-5 py-3 text-sm font-medium transition hover:bg-surface-elevated active:scale-[0.98] sm:w-auto sm:rounded-md sm:py-2.5">
-    <Download className="h-4 w-4" /> Download Resume
-  </a>
 </div>
 
             <div className="mt-6 grid w-full max-w-md grid-cols-1 gap-2 sm:grid-cols-2 sm:max-w-none md:mt-8">
@@ -209,13 +205,10 @@ export default function Home() {
                 Hiring for a SOC, DFIR, or Detection role?
               </h2>
               <p className="mt-2 text-sm text-muted-foreground/95 break-words font-sans md:text-base">
-                Resume, references, and project deep-dives are one click away.
+                Writeups and project deep-dives are one click away.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:w-auto">
-              <a href={profile.links.resume} download className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.97] glow-primary sm:w-auto sm:rounded-md sm:py-2.5">
-                <Download className="h-4 w-4" /> Resume (PDF)
-              </a>
               <Link to="/contact" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm transition-all duration-200 hover:bg-surface-elevated active:scale-[0.97] sm:w-auto sm:rounded-md sm:py-2.5">
                 <Mail className="h-4 w-4" /> Get in touch
               </Link>
