@@ -65,7 +65,7 @@ export default function WriteupsPage() {
           name="description"
           content={`${selectedCategoryLabel} and walkthroughs covering challenge solutions, exploitation, and analysis.`}
         />
-        <meta property="og:title" content={`${selectedCategoryLabel} — Vishwa Kumar`} />
+        <meta property="og:title" content={`${selectedCategoryLabel} — Marlinspike`} />
         <meta property="og:description" content={`${selectedCategoryLabel} and notes.`} />
         <meta property="og:url" content={`/writeups/${selectedCategory}`} />
         <link rel="canonical" href={`/writeups/${selectedCategory}`} />

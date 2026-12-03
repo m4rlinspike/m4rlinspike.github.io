@@ -19,12 +19,12 @@ export default function ExperiencePage() {
   return (
     <>
       <Helmet>
-        <title>Experience — V. Vishwa Kumar</title>
+        <title>Experience — Marlinspike</title>
         <meta
           name="description"
-          content="Work experience, education, and certifications of Vishwa Kumar — SOC Analyst & DFIR Enthusiast."
+          content="Work experience, education, and certifications of Marlinspike — SOC Analyst & DFIR Enthusiast."
         />
-        <meta property="og:title" content="Experience — V. Vishwa Kumar" />
+        <meta property="og:title" content="Experience — Marlinspike" />
         <meta
           property="og:description"
           content="Internships, education, and certifications in security operations and DFIR."

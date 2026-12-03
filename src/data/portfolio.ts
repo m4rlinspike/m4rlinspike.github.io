@@ -1,23 +1,23 @@
 export const profile = {
-  name: "V. Vishwa Kumar",
-  fullName: "Vishwa Kumar Venkateswaran",
+  name: "Marlinspike",
+  fullName: "Marlinspike",
   title: "Security Researcher · Vulnerability Assessment · Digital Forensics",
   location: "Bengaluru, India",
-  email: "vkumxr@proton.me",
+  email: "marlinspikee@proton.me",
   phone: "+91 9342236718",
   summary:
     "Security researcher focused on vulnerability assessment, malware analysis, and digital forensics. I build small tools, document findings clearly, and study attacker tradecraft so my research is practical and repeatable.",
   shortBio:
     "Security researcher developing hands-on skills in vulnerability assessment, malware analysis, and digital forensics through labs, CTFs, and open-source tooling.",
   links: {
-    github: "https://github.com/vishwakumarv",
-    linkedin: "https://www.linkedin.com/in/vishwakumarv",
-    bugcrowd: "https://bugcrowd.com/h/vishwakumarv",
-    hackerone: "https://hackerone.com/vishwakumarv_",
-    tryhackme: "https://tryhackme.com/p/vishwakumarv",
-    hackthebox: "https://app.hackthebox.com/profile/vishwakumarv",
-    writeups: "https://vishwakumarv.github.io",
-    email: "mailto:vkumxr@proton.me",
+    github: "https://github.com/m4rlinspike",
+    linkedin: "https://www.linkedin.com/in/m4rlinspike",
+    bugcrowd: "https://bugcrowd.com/h/m4rlinspike",
+    hackerone: "https://hackerone.com/m4rlinspike",
+    tryhackme: "https://tryhackme.com/p/m4rlinspike",
+    hackthebox: "https://app.hackthebox.com/profile/m4rlinspike",
+    writeups: "https://m4rlinspike.github.io",
+    email: "mailto:marlinspikee@proton.me",
     resume: "/resume.pdf",
   },
 };
@@ -859,7 +859,7 @@ Each challenge required a combination of **technical tools, analytical reasoning
     readingMinutes: 10,
     body: `# SillyCTF 2026 — Complete Writeups Archive
 
-Repository: https://github.com/vishwakumarv/SillyCTF2026-Writeups
+Repository: https://github.com/m4rlinspike/SillyCTF2026-Writeups
 
 
 # Crypto
@@ -1495,7 +1495,7 @@ writeups/
 
 # Repository
 
-[SillyCTF2026-Writeup](https://github.com/vishwakumarv/SillyCTF2026-Writeups)`,
+[SillyCTF2026-Writeup](https://github.com/m4rlinspike/SillyCTF2026-Writeups)`,
   },
 
   {

@@ -48,7 +48,7 @@ function DeadpixelVisual() {
         <div className="text-muted-foreground">[+] Tunnel established: https://login.secure-verify.cf</div>
         <div className="text-primary animate-pulse">[!] Hooked listener: waiting for exfil...</div>
         <div className="text-primary">[ALERT] Target exfiltrated POST credentials</div>
-        <div className="text-muted-foreground">  └─ User: adm_vishwa · Pass: **********</div>
+        <div className="text-muted-foreground">  └─ User: adm_m4rlinspike · Pass: **********</div>
       </div>
       <div className="absolute right-3 bottom-3 opacity-15">
         <svg viewBox="0 0 24 24" className="h-16 w-16" fill="none" stroke="currentColor" strokeWidth="1">
@@ -234,7 +234,7 @@ export function MobileProjectCard({ project, compact = false, className }: Mobil
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <a
-            href="https://github.com/vishwakumarv"
+            href="https://github.com/m4rlinspike"
             target="_blank"
             rel="noreferrer"
             aria-label={`${project.name} on GitHub`}

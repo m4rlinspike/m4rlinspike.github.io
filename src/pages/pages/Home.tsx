@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
     <Helmet>
-  <title>V. Vishwa Kumar — SOC Analyst & DFIR Portfolio</title>
+  <title>Marlinspike — SOC Analyst & DFIR Portfolio</title>
 
   <meta
     name="description"
@@ -35,7 +35,7 @@ export default function Home() {
 
   <meta
     property="og:title"
-    content="V. Vishwa Kumar — SOC Analyst & DFIR Portfolio"
+    content="Marlinspike — SOC Analyst & DFIR Portfolio"
   />
 
   <meta
@@ -122,7 +122,7 @@ export default function Home() {
               <TerminalCard className="w-full max-w-md">
                 <div className="space-y-1.5">
                   <Line prompt>whoami</Line>
-                  <Line>vishwa.kumar — soc / dfir track</Line>
+                  <Line>m4rlinspike — soc / dfir track</Line>
                   <Line prompt>cat ./targets.txt</Line>
                   <Line>SOC Analyst</Line>
                   <Line>DFIR Analyst</Line>
@@ -139,7 +139,7 @@ export default function Home() {
             <TerminalCard className="w-full max-w-md">
               <div className="space-y-1.5">
                 <Line prompt>whoami</Line>
-                <Line>vishwa.kumar — soc / dfir track</Line>
+                <Line>m4rlinspike — soc / dfir track</Line>
                 <Line prompt>cat ./targets.txt</Line>
                 <Line>SOC Analyst</Line>
                 <Line>DFIR Analyst</Line>

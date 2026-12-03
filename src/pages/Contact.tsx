@@ -26,19 +26,19 @@ export default function ContactPage() {
   const channels = [
     {
       label: "LinkedIn",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.linkedin,
       icon: <Linkedin className="h-4 w-4" />,
     },
     {
       label: "GitHub",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.github,
       icon: <Github className="h-4 w-4" />,
     },
     {
       label: "Writeups",
-      value: "vishwakumarv.github.io",
+      value: "m4rlinspike.github.io",
       href: profile.links.writeups,
       icon: <ExternalLink className="h-4 w-4" />,
     },
@@ -47,15 +47,15 @@ export default function ContactPage() {
   return (
     <>
       <Helmet>
-        <title>Contact — Vishwa Kumar</title>
+        <title>Contact — Marlinspike</title>
         <meta
           name="description"
           content="Get in touch — email, LinkedIn, GitHub, Bugcrowd, HackerOne."
         />
-        <meta property="og:title" content="Contact — Vishwa Kumar" />
+        <meta property="og:title" content="Contact — Marlinspike" />
         <meta
           property="og:description"
-          content="Contact Vishwa Kumar for vulnerability research, security testing, and technical collaboration."
+          content="Contact Marlinspike for vulnerability research, security testing, and technical collaboration."
         />
         <meta property="og:url" content="/contact" />
         <link rel="canonical" href="/contact" />

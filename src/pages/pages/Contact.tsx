@@ -25,37 +25,37 @@ export default function ContactPage() {
   const channels = [
     {
       label: "LinkedIn",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.linkedin,
       icon: <Linkedin className="h-4 w-4" />,
     },
     {
       label: "GitHub",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.github,
       icon: <Github className="h-4 w-4" />,
     },
     {
       label: "Bugcrowd",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.bugcrowd,
       icon: <ExternalLink className="h-4 w-4" />,
     },
     {
       label: "HackerOne",
-      value: "vishwakumarv_",
+      value: "m4rlinspike",
       href: profile.links.hackerone,
       icon: <ExternalLink className="h-4 w-4" />,
     },
     {
       label: "TryHackMe",
-      value: "vishwakumarv",
+      value: "m4rlinspike",
       href: profile.links.tryhackme,
       icon: <ExternalLink className="h-4 w-4" />,
     },
     {
       label: "Writeups",
-      value: "vishwakumarv.github.io",
+      value: "m4rlinspike.github.io",
       href: profile.links.writeups,
       icon: <ExternalLink className="h-4 w-4" />,
     },
@@ -64,12 +64,12 @@ export default function ContactPage() {
   return (
     <>
       <Helmet>
-        <title>Contact — Vishwa Kumar</title>
+        <title>Contact — Marlinspike</title>
         <meta
           name="description"
           content="Get in touch — email, LinkedIn, GitHub, Bugcrowd, HackerOne."
         />
-        <meta property="og:title" content="Contact — Vishwa Kumar" />
+        <meta property="og:title" content="Contact — Marlinspike" />
         <meta
           property="og:description"
           content="Professional contact for SOC, DFIR, and security operations opportunities."

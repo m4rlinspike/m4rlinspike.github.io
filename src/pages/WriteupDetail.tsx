@@ -42,7 +42,7 @@ export default function WriteupDetail() {
   return (
     <article className="writeup-article mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 md:py-20">
       <Helmet>
-        <title>{post.title} — Vishwa Kumar</title>
+        <title>{post.title} — Marlinspike</title>
         <meta name="description" content={post.excerpt} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />

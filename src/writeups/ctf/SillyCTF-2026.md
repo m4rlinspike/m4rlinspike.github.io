@@ -10,7 +10,7 @@ excerpt: Complete writeups and solutions for SillyCTF 2026 CTF challenges across
 
 # SillyCTF 2026 — Complete Writeups
 
-> **Repository:** [github.com/vishwakumarv/SillyCTF2026-Writeups](https://github.com/vishwakumarv/SillyCTF2026-Writeups)
+> **Repository:** [github.com/m4rlinspike/SillyCTF2026-Writeups](https://github.com/m4rlinspike/SillyCTF2026-Writeups)
 
 ---
 
@@ -418,4 +418,4 @@ SillyCTF2026-Writeups/
 
 ---
 
-> Full solutions, scripts, and flag proofs available in the [GitHub repository](https://github.com/vishwakumarv/SillyCTF2026-Writeups).
+> Full solutions, scripts, and flag proofs available in the [GitHub repository](https://github.com/m4rlinspike/SillyCTF2026-Writeups).

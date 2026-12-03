@@ -14,14 +14,14 @@ export default function ResumePage() {
   return (
     <>
       <Helmet>
-        <title>Resume — Vishwa Kumar</title>
+        <title>Resume — Marlinspike</title>
 
         <meta
           name="description"
-          content="Resume of Vishwa Kumar: SOC Analyst & DFIR — skills, certifications, education, experience, and projects."
+          content="Resume of Marlinspike: SOC Analyst & DFIR — skills, certifications, education, experience, and projects."
         />
 
-        <meta property="og:title" content="Resume — Vishwa Kumar" />
+        <meta property="og:title" content="Resume — Marlinspike" />
 
         <meta
           property="og:description"

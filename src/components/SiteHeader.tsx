@@ -36,9 +36,9 @@ function XIcon() {
 }
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/vishwakumarv", Icon: GithubIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/vishwakumarv", Icon: LinkedinIcon },
-  { label: "Twitter", href: "https://x.com/vishwakumarv_", Icon: XIcon },
+  { label: "GitHub", href: "https://github.com/m4rlinspike", Icon: GithubIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/m4rlinspike", Icon: LinkedinIcon },
+  { label: "Twitter", href: "https://x.com/m4rlinspike", Icon: XIcon },
 ];
 
 export function SiteHeader() {
@@ -60,7 +60,7 @@ export function SiteHeader() {
               <Shield className="h-3.5 w-3.5" />
             </span>
             <span>
-              vishwa<span className="text-primary">@</span>kali
+              Marlinspike<span className="text-primary">@</span>kali
             </span>
           </Link>
 

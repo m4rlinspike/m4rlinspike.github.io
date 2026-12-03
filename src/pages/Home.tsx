@@ -62,7 +62,7 @@ export default function Home() {
   return (
     <>
     <Helmet>
-  <title>V. Vishwa Kumar — Security Researcher Portfolio</title>
+  <title>Marlinspike — Security Researcher Portfolio</title>
 
   <meta
     name="description"
@@ -71,7 +71,7 @@ export default function Home() {
 
   <meta
     property="og:title"
-    content="V. Vishwa Kumar — Security Researcher Portfolio"
+    content="Marlinspike — Security Researcher Portfolio"
   />
 
   <meta
@@ -100,8 +100,8 @@ export default function Home() {
 
               <div className="mt-6 text-center sm:text-left">
                 <div className="w-full">
-                  <h1 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl md:text-7xl">
-                    <span className="text-gradient">V. Vishwa Kumar</span>
+                  <h1 className="font-mono text-balance text-3xl font-semibold tracking-[0.08em] text-white sm:text-5xl md:text-7xl">
+                    <span className="text-gradient">M4RLINSPIKE</span>
                   </h1>
 
                   <p className="mt-2 mx-auto max-w-xl text-base font-medium leading-7 text-foreground/80 sm:mx-0 sm:max-w-none sm:text-lg md:text-xl">
@@ -146,10 +146,10 @@ export default function Home() {
                 >
                   <pre className="whitespace-pre-wrap break-words text-[13px] text-foreground/90">
   {`$ cat whoami.md
-  Name: V. Vishwa Kumar
+  Name: Marlinspike
   Title: Security Researcher — Vulnerability Research, Malware Analysis
   Location: India
-  Contact: vkumxr@proton.me
+  Contact: marlinspikee@proton.me
   `}
                   </pre>
                 </motion.div>

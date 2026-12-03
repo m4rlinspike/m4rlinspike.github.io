@@ -36,12 +36,12 @@ export default function AboutPage() {
   return (
     <>
       <Helmet>
-        <title>About — V. Vishwa Kumar</title>
+        <title>About — Marlinspike</title>
         <meta
           name="description"
-          content="About Vishwa Kumar — vulnerability assessment and research, malware analysis, and digital forensics."
+          content="About Marlinspike — vulnerability assessment and research, malware analysis, and digital forensics."
         />
-        <meta property="og:title" content="About — V. Vishwa Kumar" />
+        <meta property="og:title" content="About — Marlinspike" />
         <meta
           property="og:description"
           content="Vulnerability research, malware analysis, and digital forensics in practice."

@@ -79,7 +79,7 @@ export default function WriteupsPage() {
 
         <meta
           property="og:title"
-          content={selectedCategory === "All" ? "Writeups — Vishwa Kumar" : `${selectedCategory} Writeups — Vishwa Kumar`}
+          content={selectedCategory === "All" ? "Writeups — Marlinspike" : `${selectedCategory} Writeups — Marlinspike`}
         />
 
         <meta

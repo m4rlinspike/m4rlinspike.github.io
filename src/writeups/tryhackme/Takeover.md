@@ -233,7 +233,7 @@ flag: flag{beea0d6edfcee06a59b83fb50ae81b2f}
 
 ## Completion
 
-![TryHackMe Room Completed — vishwakumarv](/images/writeups/tryhackme/takeover.png)
+![TryHackMe Room Completed — m4rlinspike](/images/writeups/tryhackme/takeover.png)
 
 ---
 

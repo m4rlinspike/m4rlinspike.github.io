@@ -9,9 +9,9 @@ export default function Projects() {
   return (
     <>
       <Helmet>
-        <title>Projects — Vishwa Kumar</title>
+        <title>Projects — Marlinspike</title>
         <meta name="description" content="Flagship security projects: phishing simulation, Android static analysis, embedded Linux telemetry." />
-        <meta property="og:title" content="Projects — Vishwa Kumar" />
+        <meta property="og:title" content="Projects — Marlinspike" />
         <meta property="og:description" content="Three security case studies: DEADPIXEL, ReDroid-AI, PuBOT." />
         <meta property="og:url" content="/projects" />
         <link rel="canonical" href="/projects" />

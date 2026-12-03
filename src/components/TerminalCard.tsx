@@ -7,7 +7,7 @@ type Props = {
   children: ReactNode;
 };
 
-export function TerminalCard({ title = "shell — vishwa@research", className = "", children }: Props) {
+export function TerminalCard({ title = "shell — m4rlinspike@nightshift", className = "", children }: Props) {
   return (
     <motion.div
       className={`glass overflow-hidden rounded-xl ${className}`}

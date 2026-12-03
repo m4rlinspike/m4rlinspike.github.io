@@ -9,7 +9,7 @@ export default function ProjectDetail() {
   const p = projects.find((p) => p.slug === slug);
   if (!p) return <Navigate to="/" replace />;
 
-  const title = `${p.name} — Case Study · Vishwa Kumar`;
+  const title = `${p.name} — Case Study · Marlinspike`;
 
   return (
     <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 md:py-24">
