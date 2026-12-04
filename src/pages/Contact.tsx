@@ -7,9 +7,9 @@ export default function ContactPage() {
     <>
       <Helmet>
         <title>m4rlinspike</title>
-        <meta name="description" content="One address. One public key. No coordinates." />
+        <meta name="description" content="One address. No coordinates." />
         <meta property="og:title" content="contact — m4rlinspike" />
-        <meta property="og:description" content="One address. One public key. No coordinates." />
+        <meta property="og:description" content="One address. No coordinates." />
         <meta property="og:url" content="/contact" />
         <link rel="canonical" href="/contact" />
       </Helmet>
@@ -40,7 +40,6 @@ export default function ContactPage() {
               m4rlinspike
             </a>
           </p>
-          <p className="text-muted-foreground">PGP key: [placeholder - add public key]</p>
         </div>
       </Section>
     </>

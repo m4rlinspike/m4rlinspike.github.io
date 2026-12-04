@@ -17,7 +17,7 @@ export default function ResumePage() {
       <Section
         eyebrow="archive / unavailable"
         title="No file here."
-        description="[placeholder] This route is intentionally quiet."
+        description="There is nothing to retrieve."
       >
         <Link
           to="/writeups"

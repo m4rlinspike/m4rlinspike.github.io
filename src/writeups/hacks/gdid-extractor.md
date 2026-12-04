@@ -21,8 +21,6 @@ This writeup covers a proof-of-concept tool for extracting the Windows GDID iden
 - `c/` — cross-platform C version for Windows
 - `bof/` — Beacon Object File code for use in Cobalt Strike-style workflows
 
-![GDID Extractor Screenshot](/images/writeups/hacks/gdid-extractor.png)
-
 ## Overview
 
 GDID is a device identifier derived from Windows platform registry values and identity metadata. This project demonstrates how to locate the relevant IdentityCRL registry entries, parse the GUID-like `LID` value, and present the resulting GDID in a human-readable format.

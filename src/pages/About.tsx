@@ -7,12 +7,9 @@ export default function AboutPage() {
     <>
       <Helmet>
         <title>m4rlinspike</title>
-        <meta name="description" content="A small dossier. Most fields are intentionally blank." />
+        <meta name="description" content="A handle. Nothing more." />
         <meta property="og:title" content="about — m4rlinspike" />
-        <meta
-          property="og:description"
-          content="A small dossier. Most fields are intentionally blank."
-        />
+        <meta property="og:description" content="A handle. Nothing more." />
         <meta property="og:url" content="/about" />
         <link rel="canonical" href="/about" />
       </Helmet>
@@ -25,7 +22,7 @@ export default function AboutPage() {
         <div className="max-w-xl space-y-4 border-l border-primary pl-5 font-mono text-sm leading-7 text-foreground">
           <p>Known by a handle. Not much else.</p>
           <p>Some nights leave notes. Some don't.</p>
-          <p className="text-muted-foreground">The archive is more reliable than the narrator.</p>
+          <p>The archive is more reliable than the narrator.</p>
           <Link
             to="/writeups"
             className="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"

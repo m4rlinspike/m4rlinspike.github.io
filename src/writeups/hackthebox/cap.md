@@ -18,7 +18,6 @@ description: >
 | Difficulty | `Easy`                                                        |
 | IP         | `10.10.10.245`                                                |
 | Points     | `20`                                                          |
-| Creator    | [InfoSecJack](https://app.hackthebox.com/users/52045)         |
 
 ---
 

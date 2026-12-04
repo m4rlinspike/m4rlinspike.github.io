@@ -1,7 +1,6 @@
 
 # HackTheBox(HTB) - Writer - WriteUp
 
-> Austin Lai | November 19th, 2021
 
 ---
 

@@ -62,13 +62,9 @@ export default function Home() {
         <link rel="canonical" href="/" />
       </Helmet>
 
-      <section className="home-screen relative flex items-center px-5 py-4 sm:px-8 sm:py-10">
+      <section className="home-screen site-container flex items-center py-4 sm:py-10">
         <div className="mx-auto w-full max-w-2xl font-mono">
-          <div className="home-wordmark relative mb-5 inline-block sm:mb-10">
-            <h1 className="relative z-10 text-3xl font-semibold tracking-[0.12em] text-foreground sm:text-5xl">
-              m4rlinspike
-            </h1>
-          </div>
+          <h1 className="home-wordmark mb-5 sm:mb-10">m4rlinspike</h1>
 
           {booting ? (
             <div className="max-w-xl">
@@ -76,7 +72,7 @@ export default function Home() {
                 Boot sequence: initializing session, checking the noise floor, ready.
               </span>
               <p
-                className="whitespace-pre-line text-sm leading-7 text-foreground/90"
+                className="min-h-[7rem] whitespace-pre-line text-sm leading-7 text-foreground/90"
                 aria-hidden="true"
               >
                 <span className="text-primary">$</span> boot --quiet
@@ -99,9 +95,7 @@ export default function Home() {
                   <span className="text-primary">$</span> whoami
                 </h2>
                 <p className="pl-4 text-foreground">m4rlinspike</p>
-                <p className="pl-4 text-muted-foreground">
-                  student by day. something else by night.
-                </p>
+                <p className="pl-4 text-foreground">student by day. something else by night.</p>
               </section>
 
               <section aria-labelledby="writeups-heading">
@@ -126,9 +120,7 @@ export default function Home() {
                 <h2 id="status-heading" className="text-foreground">
                   <span className="text-primary">$</span> cat status.txt
                 </h2>
-                <p className="pl-4 text-muted-foreground">
-                  [placeholder] currently: pulling at a loose thread.
-                </p>
+                <p className="pl-4 text-foreground">still following the thread.</p>
               </section>
 
               <p className="pt-1 text-foreground" aria-label="terminal prompt">
@@ -141,10 +133,10 @@ export default function Home() {
       </section>
 
       <footer
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background px-4 py-3 font-mono text-[10px] text-muted-foreground sm:px-8 sm:text-xs"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background py-3 font-label text-base text-muted-foreground sm:text-lg"
         aria-label="Terminal status"
       >
-        <div className="mx-auto flex max-w-2xl items-center gap-2">
+        <div className="site-container flex items-center gap-2">
           <span className="shrink-0">
             <span className="mr-1 text-primary" aria-hidden="true">
               ●

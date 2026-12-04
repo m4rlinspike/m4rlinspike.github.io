@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
-      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+      <div className="site-container flex min-h-16 items-center justify-between gap-6">
         <Link
           to="/"
           className="shrink-0 font-mono text-sm tracking-tight text-foreground transition hover:text-primary"
@@ -83,10 +83,10 @@ export function SiteHeader() {
       {open && (
         <nav
           id="mobile-primary-navigation"
-          className="border-t border-border px-4 py-4 font-mono text-sm lowercase md:hidden"
+          className="site-container py-4 font-mono text-sm lowercase md:hidden"
           aria-label="Primary"
         >
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-4">
+          <div className="flex flex-col items-start gap-4">
             {nav.map((item) => (
               <Link
                 key={item.to}

@@ -1,26 +1,27 @@
+import { Helmet } from "react-helmet-async";
+
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="max-w-md text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          error_404
-        </p>
+    <>
+      <Helmet>
+        <title>m4rlinspike</title>
+      </Helmet>
+      <div className="site-container flex min-h-[calc(100vh-4rem)] items-center justify-center">
+        <div className="w-full max-w-md text-center">
+          <p className="font-label text-lg uppercase tracking-[0.12em] text-primary">error / 404</p>
 
-        <h1 className="mt-3 font-display text-5xl font-semibold">
-          Page not found
-        </h1>
+          <h1 className="mt-3 font-display text-5xl font-semibold">Page not found</h1>
 
-        <p className="mt-3 text-sm text-muted-foreground">
-          The route you requested doesn't exist or has moved.
-        </p>
+          <p className="mt-3 text-sm text-foreground">Nothing is indexed at this address.</p>
 
-        <a
-          href="/"
-          className="mt-6 inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-        >
-          Return home
-        </a>
+          <a
+            href="/"
+            className="mt-6 inline-flex min-h-11 items-center justify-center text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
+          >
+            return home
+          </a>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
