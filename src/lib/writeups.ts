@@ -191,6 +191,8 @@ export const writeups: Writeup[] = Object.entries(rawWriteups)
   .map(([path, content]) => parseWriteupModule(path, content))
   .sort((a, b) => (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0));
 
+export const latestWriteups = writeups.slice(0, 3);
+
 export const writeupCategories = [
   "All",
   ...Array.from(new Set(writeups.map((post) => post.category))).sort((a, b) => a.localeCompare(b)),

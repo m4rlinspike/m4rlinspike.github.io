@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 export function Section({
   id,
   eyebrow,
+  eyebrowClassName,
   title,
   description,
   children,
@@ -11,6 +12,7 @@ export function Section({
 }: {
   id?: string;
   eyebrow?: string;
+  eyebrowClassName?: string;
   title?: string;
   description?: string;
   children: ReactNode;
@@ -21,7 +23,9 @@ export function Section({
       {(eyebrow || title || description) && (
         <div className="section-heading-wrap mb-10 max-w-3xl">
           {eyebrow && (
-            <p className="mb-3 font-label text-lg uppercase tracking-[0.12em] text-muted-foreground">
+            <p
+              className={`mb-3 font-label text-lg tracking-[0.12em] text-muted-foreground ${eyebrowClassName ?? "uppercase"}`}
+            >
               {eyebrow}
             </p>
           )}

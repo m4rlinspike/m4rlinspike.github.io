@@ -13,6 +13,7 @@ export default function WriteupsLanding() {
 
       <Section
         eyebrow="$ ls -1 writeups/"
+        eyebrowClassName="normal-case tracking-normal"
         title="Writeups"
         className="writeups-section py-10 sm:py-14 md:py-20"
       >

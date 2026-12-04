@@ -1,22 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="dark">
   <head>
     <script>
-  var redirect = sessionStorage.redirect;
-  delete sessionStorage.redirect;
-  if (redirect && redirect !== location.href) {
-    history.replaceState(null, null, redirect);
-  }
-</script>
+      var redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+      if (redirect && redirect !== location.href) {
+        history.replaceState(null, null, redirect);
+      }
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content="A quiet corner of the internet. Nothing is quite what it seems." />
+    <meta
+      name="description"
+      content="A quiet corner of the internet. Nothing is quite what it seems."
+    />
     <title>m4rlinspike</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <style>
+        body {
+          margin: 0;
+          background: #050505;
+          color: #e8e8e8;
+          font:
+            16px/1.6 "SFMono-Regular",
+            Consolas,
+            monospace;
+        }
+        .no-script-links {
+          max-width: 64rem;
+          margin: 5rem auto;
+          padding: 0 1.5rem;
+        }
+        .no-script-links a {
+          color: #e8e8e8;
+          text-decoration-color: #c30010;
+          text-underline-offset: 4px;
+        }
+      </style>
+      <main class="no-script-links">
+        <p><span style="color: #c30010">$</span> help</p>
+        <p>JavaScript is required for the terminal. These links remain available:</p>
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/writeups">writeups</a></li>
+          <li><a href="/about">about</a></li>
+          <li><a href="/contact">contact</a></li>
+          <li>
+            <a href="https://github.com/m4rlinspike" target="_blank" rel="noopener noreferrer"
+              >github</a
+            >
+          </li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

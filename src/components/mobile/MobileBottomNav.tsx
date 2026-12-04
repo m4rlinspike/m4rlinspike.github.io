@@ -9,7 +9,7 @@ export function MobileBottomNav() {
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background md:hidden"
       aria-label="Primary mobile navigation"
     >
-      <div className="mobile-bottom-nav-bar mx-auto grid max-w-lg grid-cols-5">
+      <div className="mobile-bottom-nav-bar mx-auto grid max-w-lg grid-cols-4">
         {mobileNavItems.map(({ to, label, match }) => {
           const active = match(pathname);
           return (

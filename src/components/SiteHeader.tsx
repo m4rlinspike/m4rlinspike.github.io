@@ -28,7 +28,7 @@ export function SiteHeader() {
           className="shrink-0 font-mono text-sm tracking-tight text-foreground transition hover:text-primary"
           aria-label="m4rlinspike home"
         >
-          m4rlinspike@nightshift
+          m4rlinspike@d3f4ult
         </Link>
 
         <nav
