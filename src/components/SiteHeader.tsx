@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { discordInviteUrl } from "@/config";
 
 const nav = [
   { to: "/", label: "home" },
@@ -10,6 +11,8 @@ const nav = [
 ] as const;
 
 const githubUrl = "https://github.com/m4rlinspike";
+const externalLinkClass =
+  "font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 transition hover:text-foreground hover:decoration-primary";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -54,14 +57,24 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="hidden font-mono text-xs text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary md:inline"
-        >
-          github
-        </a>
+        <div className="hidden items-center gap-4 md:flex">
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={externalLinkClass}
+          >
+            github
+          </a>
+          <a
+            href={discordInviteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={externalLinkClass}
+          >
+            discord
+          </a>
+        </div>
 
         <button
           type="button"
@@ -104,10 +117,18 @@ export function SiteHeader() {
             <a
               href={githubUrl}
               target="_blank"
-              rel="noreferrer"
-              className="min-h-11 py-2 text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
+              rel="noopener noreferrer"
+              className={`min-h-11 py-2 ${externalLinkClass}`}
             >
               github
+            </a>
+            <a
+              href={discordInviteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-11 py-2 ${externalLinkClass}`}
+            >
+              discord
             </a>
           </div>
         </nav>

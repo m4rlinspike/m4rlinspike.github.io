@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { discordInviteUrl } from "@/config";
 import { Section } from "@/components/Section";
 import { profile } from "@/data/portfolio";
 
@@ -34,10 +35,21 @@ export default function ContactPage() {
             <a
               href={profile.links.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"
             >
               m4rlinspike
+            </a>
+          </p>
+          <p>
+            <span className="mr-3 text-muted-foreground">discord</span>
+            <a
+              href={discordInviteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-all text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"
+            >
+              {discordInviteUrl.replace(/^https?:\/\//, "")}
             </a>
           </p>
         </div>

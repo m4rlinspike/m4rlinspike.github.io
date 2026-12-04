@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { discordInviteUrl } from "@/config";
 import { writeups } from "@/lib/writeups";
 
 const bootMessage = "initializing session...\nchecking the noise floor...\nready.";
 const bootStorageKey = "marlinspike-home-booted";
+const handshakeMessage = "connecting...";
 
 export default function Home() {
   const [booting, setBooting] = useState(
@@ -13,7 +15,11 @@ export default function Home() {
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [bootText, setBootText] = useState("");
+  const [handshake, setHandshake] = useState<"idle" | "connecting" | "complete">("idle");
+  const [handshakeText, setHandshakeText] = useState("");
   const timer = useRef<number | null>(null);
+  const handshakeTimers = useRef<Array<() => void>>([]);
+  const inviteWindow = useRef<WindowProxy | null>(null);
   const latestWriteups = writeups.filter((writeup) => writeup.date).slice(0, 3);
   const latestWriteup = latestWriteups[0]?.title ?? "no dated entries yet";
 
@@ -39,10 +45,68 @@ export default function Home() {
     };
   }, [booting]);
 
+  useEffect(
+    () => () => {
+      handshakeTimers.current.forEach((clearTimer) => clearTimer());
+      inviteWindow.current?.close();
+    },
+    [],
+  );
+
   const skipBoot = () => {
     if (timer.current !== null) window.clearInterval(timer.current);
     sessionStorage.setItem(bootStorageKey, "true");
     setBooting(false);
+  };
+
+  const handleJoinClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    if (handshake !== "idle") {
+      event.preventDefault();
+      return;
+    }
+
+    const destination = window.open("about:blank", "_blank");
+    if (!destination) return;
+
+    destination.opener = null;
+    inviteWindow.current = destination;
+    event.preventDefault();
+    setHandshake("connecting");
+    setHandshakeText("");
+
+    let position = 0;
+    const typingTimer = window.setInterval(() => {
+      position += 1;
+      setHandshakeText(handshakeMessage.slice(0, position));
+      if (position >= handshakeMessage.length) window.clearInterval(typingTimer);
+    }, 24);
+
+    const completeTimer = window.setTimeout(() => setHandshake("complete"), 380);
+    const redirectTimer = window.setTimeout(() => {
+      if (inviteWindow.current && !inviteWindow.current.closed) {
+        inviteWindow.current.location.href = discordInviteUrl;
+      }
+      inviteWindow.current = null;
+      handshakeTimers.current = [];
+      setHandshake("idle");
+    }, 700);
+
+    handshakeTimers.current = [
+      () => window.clearInterval(typingTimer),
+      () => window.clearTimeout(completeTimer),
+      () => window.clearTimeout(redirectTimer),
+    ];
   };
 
   return (
@@ -121,6 +185,37 @@ export default function Home() {
                   <span className="text-primary">$</span> cat status.txt
                 </h2>
                 <p className="pl-4 text-foreground">still following the thread.</p>
+              </section>
+
+              <section aria-labelledby="join-heading">
+                <h2 id="join-heading" className="text-foreground">
+                  <span className="text-primary">$</span> ./join.sh
+                </h2>
+                <p className="pl-4 text-foreground">mostly games. a quiet corner for CTFs.</p>
+                <p className="pl-4 text-foreground">come as you are.</p>
+                <p className="pl-4">
+                  <a
+                    href={discordInviteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleJoinClick}
+                    className="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"
+                  >
+                    {discordInviteUrl.replace(/^https?:\/\//, "")}
+                  </a>
+                </p>
+                {handshake !== "idle" && (
+                  <>
+                    <p className="pl-4 text-foreground" aria-hidden="true">
+                      {handshake === "connecting" ? handshakeText : "[ok] handshake complete"}
+                    </p>
+                    <p className="sr-only" role="status">
+                      {handshake === "connecting"
+                        ? "Connecting to Discord."
+                        : "Handshake complete. Opening invite."}
+                    </p>
+                  </>
+                )}
               </section>
 
               <p className="pt-1 text-foreground" aria-label="terminal prompt">
