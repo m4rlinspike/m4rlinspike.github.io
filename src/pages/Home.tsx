@@ -127,8 +127,8 @@ export default function Home() {
       </Helmet>
 
       <section className="home-screen site-container flex items-center py-4 sm:py-10">
-        <div className="mx-auto w-full max-w-2xl font-mono">
-          <h1 className="home-wordmark mb-5 sm:mb-10">m4rlinspike</h1>
+        <div className="home-content w-full font-mono">
+          <h1 className="home-wordmark mb-5 sm:mb-10 lg:mb-12">m4rlinspike</h1>
 
           {booting ? (
             <div className="max-w-xl">
@@ -153,8 +153,8 @@ export default function Home() {
               </button>
             </div>
           ) : (
-            <div className="space-y-3 text-sm leading-7 sm:space-y-7">
-              <section aria-labelledby="whoami-heading">
+            <div className="home-terminal-grid text-sm leading-7">
+              <section className="home-block home-whoami" aria-labelledby="whoami-heading">
                 <h2 id="whoami-heading" className="text-foreground">
                   <span className="text-primary">$</span> whoami
                 </h2>
@@ -162,7 +162,7 @@ export default function Home() {
                 <p className="pl-4 text-foreground">student by day. something else by night.</p>
               </section>
 
-              <section aria-labelledby="writeups-heading">
+              <section className="home-block home-writeups" aria-labelledby="writeups-heading">
                 <h2 id="writeups-heading" className="text-foreground">
                   <span className="text-primary">$</span> ls writeups/
                 </h2>
@@ -180,14 +180,14 @@ export default function Home() {
                 </ul>
               </section>
 
-              <section aria-labelledby="status-heading">
+              <section className="home-block home-status" aria-labelledby="status-heading">
                 <h2 id="status-heading" className="text-foreground">
                   <span className="text-primary">$</span> cat status.txt
                 </h2>
                 <p className="pl-4 text-foreground">still following the thread.</p>
               </section>
 
-              <section aria-labelledby="join-heading">
+              <section className="home-block home-join" aria-labelledby="join-heading">
                 <h2 id="join-heading" className="text-foreground">
                   <span className="text-primary">$</span> ./join.sh
                 </h2>
@@ -218,7 +218,7 @@ export default function Home() {
                 )}
               </section>
 
-              <p className="pt-1 text-foreground" aria-label="terminal prompt">
+              <p className="home-terminal-prompt text-foreground" aria-label="terminal prompt">
                 <span className="text-primary">$</span>{" "}
                 <span className="terminal-cursor" aria-hidden="true" />
               </p>

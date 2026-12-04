@@ -175,6 +175,24 @@
     }
   }
 
+  .home-content {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .home-terminal-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .home-block {
+    min-width: 0;
+  }
+
+  .home-terminal-prompt {
+    margin-top: 0.25rem;
+  }
+
   .home-wordmark {
     max-width: 100%;
     font-family: var(--font-wordmark);
@@ -232,6 +250,57 @@
 
   .home-screen {
     min-height: calc(100svh - 8rem);
+  }
+
+  @media (min-width: 640px) {
+    .home-terminal-grid {
+      gap: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-screen.site-container {
+      max-width: 72rem;
+    }
+
+    .home-content {
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    .home-wordmark {
+      text-align: center;
+    }
+
+    .home-terminal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4rem;
+      row-gap: 2.25rem;
+    }
+
+    .home-whoami {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .home-writeups {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .home-status {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .home-join {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .home-terminal-prompt {
+      grid-column: 1 / -1;
+    }
   }
 
   .terminal-cursor {
