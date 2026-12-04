@@ -7,6 +7,11 @@ import { writeups } from "@/lib/writeups";
 const bootMessage = "initializing session...\nchecking the noise floor...\nready.";
 const bootStorageKey = "marlinspike-home-booted";
 const handshakeMessage = "connecting...";
+const homepageWriteupRefs = [
+  { category: "hackthebox", slug: "writer", label: "Writer (HackTheBox)" },
+  { category: "hacks", slug: "windows-hacking", label: "Windows Hacking" },
+  { category: "cyberdefenders", slug: "fakegpt", label: "FakeGPT (CyberDefenders)" },
+] as const;
 
 export default function Home() {
   const [booting, setBooting] = useState(
@@ -20,8 +25,20 @@ export default function Home() {
   const timer = useRef<number | null>(null);
   const handshakeTimers = useRef<Array<() => void>>([]);
   const inviteWindow = useRef<WindowProxy | null>(null);
-  const latestWriteups = writeups.filter((writeup) => writeup.date).slice(0, 3);
-  const latestWriteup = latestWriteups[0]?.title ?? "no dated entries yet";
+  const homepageWriteups = homepageWriteupRefs.map((reference) => {
+    const writeup = writeups.find(
+      (entry) =>
+        entry.category === reference.category && entry.slug.toLowerCase() === reference.slug,
+    );
+
+    if (!writeup) {
+      throw new Error(`Homepage writeup not found: ${reference.category}/${reference.slug}`);
+    }
+
+    return { ...writeup, displayTitle: reference.label };
+  });
+  const latestWriteup =
+    writeups.filter((writeup) => writeup.date).slice(0, 1)[0]?.title ?? "no dated entries yet";
 
   useEffect(() => {
     if (!booting) return;
@@ -167,13 +184,13 @@ export default function Home() {
                   <span className="text-primary">$</span> ls writeups/
                 </h2>
                 <ul className="mt-1 space-y-0.5 pl-4">
-                  {latestWriteups.map((writeup) => (
+                  {homepageWriteups.map((writeup) => (
                     <li key={`${writeup.category}/${writeup.slug}`}>
                       <Link
                         to={`/writeups/${writeup.category}/${writeup.slug}`}
                         className="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"
                       >
-                        {writeup.title}
+                        {writeup.displayTitle}
                       </Link>
                     </li>
                   ))}
