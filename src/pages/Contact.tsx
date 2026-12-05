@@ -52,6 +52,10 @@ export default function ContactPage() {
               {discordInviteUrl.replace(/^https?:\/\//, "")}
             </a>
           </p>
+          <p>
+            <span className="mr-3 text-muted-foreground">response time</span>
+            unknown
+          </p>
         </div>
       </Section>
     </>

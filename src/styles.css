@@ -107,6 +107,34 @@
   --sidebar-ring: var(--accent);
 }
 
+:root[data-theme="day"] {
+  --text: #a3a3a3;
+  --muted: #737373;
+  --accent: #7a3038;
+  --accent-dim: rgba(122, 48, 56, 0.1);
+  --foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --primary: var(--accent);
+  --success: var(--accent);
+  --critical: var(--accent);
+  --info: var(--text);
+  --chart-1: var(--accent);
+  --chart-2: var(--accent-dim);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--text);
+  --sidebar-accent-foreground: var(--muted);
+  --sidebar-ring: var(--accent);
+  --color-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--text);
+  --color-muted-foreground: var(--muted);
+  --color-success: var(--accent);
+  --color-destructive: var(--accent);
+  --color-accent: var(--accent);
+  --color-ring: var(--accent);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -181,7 +209,8 @@
 
   .home-terminal-grid {
     display: grid;
-    gap: 1.25rem;
+    row-gap: 1.25rem;
+    column-gap: 1.25rem;
   }
 
   .home-block {
@@ -259,7 +288,6 @@
     .home-terminal-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 4rem;
-      row-gap: 1.25rem;
     }
 
     .home-terminal-prompt {
@@ -278,7 +306,7 @@
     padding: 0;
     background: transparent;
     color: inherit;
-    caret-color: transparent;
+    caret-color: var(--accent);
     font: inherit;
     line-height: inherit;
     outline: none;
@@ -289,7 +317,7 @@
   }
 
   .home-terminal-prompt:focus-within .terminal-cursor {
-    box-shadow: 0 0 8px var(--accent-dim);
+    visibility: hidden;
   }
 
   .terminal-cursor {

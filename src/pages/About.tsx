@@ -23,6 +23,14 @@ export default function AboutPage() {
           <p>Known by a handle. Not much else.</p>
           <p>Some nights leave notes. Some don't.</p>
           <p>The archive is more reliable than the narrator.</p>
+          <section aria-labelledby="dossier-now">
+            <h2 id="dossier-now" className="mb-2 text-foreground">
+              <span className="text-primary">$</span> cat now.txt
+            </h2>
+            <p className="text-muted-foreground">[placeholder copy — edit before publishing]</p>
+            <p>Following a thread that may lead nowhere.</p>
+            <p>Keeping the signal low.</p>
+          </section>
           <Link
             to="/writeups"
             className="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 transition hover:decoration-primary"

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
-import { discordInviteUrl } from "@/config";
+import { discordInviteUrl, type SiteTheme } from "@/config";
 import { latestWriteups } from "@/lib/writeups";
 
 const bootMessage = "initializing session...\nchecking the noise floor...\nready.";
@@ -24,7 +24,11 @@ const terminalCommands = [
   "writeups",
   "discord",
   "github",
+  "night",
+  "day",
   "clear",
+  "sudo",
+  "cat /etc/shadow",
 ] as const;
 
 type TerminalLine = {
@@ -39,7 +43,13 @@ type TerminalOutput = {
   lines: TerminalLine[];
 };
 
-export default function Home() {
+export default function Home({
+  theme,
+  onThemeChange,
+}: {
+  theme: SiteTheme;
+  onThemeChange: (theme: SiteTheme) => void;
+}) {
   const navigate = useNavigate();
   const [booting, setBooting] = useState(
     () =>
@@ -156,7 +166,11 @@ export default function Home() {
           { text: "writeups   — open the writeup index", href: "/writeups" },
           { text: "discord    — open the channel", href: discordInviteUrl, external: true },
           { text: "github     — open the source", href: githubUrl, external: true },
+          { text: "night      — switch to night mode" },
+          { text: "day        — switch to day mode" },
           { text: "clear      — clear terminal output" },
+          { text: "sudo       — try your luck" },
+          { text: "cat /etc/shadow — read a protected file" },
         ]);
         break;
       case "ls":
@@ -189,8 +203,22 @@ export default function Home() {
         ]);
         window.open(githubUrl, "_blank", "noopener,noreferrer");
         break;
+      case "night":
+        onThemeChange("night");
+        appendOutput(command, [{ text: "night mode engaged." }]);
+        break;
+      case "day":
+        onThemeChange("day");
+        appendOutput(command, [{ text: "day mode engaged." }]);
+        break;
       case "clear":
         setTerminalOutput([]);
+        break;
+      case "sudo":
+        appendOutput(command, [{ text: "nice try." }]);
+        break;
+      case "cat /etc/shadow":
+        appendOutput(command, [{ text: "permission denied." }]);
         break;
       default:
         appendOutput(command, [{ text: `bash: ${command}: command not found` }]);
@@ -328,7 +356,9 @@ export default function Home() {
                   <span className="text-primary">$</span> whoami
                 </h2>
                 <p className="pl-4 text-foreground">m4rlinspike</p>
-                <p className="pl-4 text-foreground">student by day. something else by night.</p>
+                <p className="pl-4 text-foreground">
+                  {theme === "day" ? "student by day." : "student by day. something else by night."}
+                </p>
               </section>
 
               <section className="home-block home-writeups" aria-labelledby="writeups-heading">
