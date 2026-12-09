@@ -1,86 +1,35 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import MetaTags from '../components/MetaTags'
-import { getAllWriteups } from '../lib/loadWriteups'
-import { formatDate } from '../lib/formatDate'
+import { getVaultCategories } from '../lib/loadVault'
 
 export default function HomePage() {
-  const [posts, setPosts] = useState([])
-  const [query, setQuery] = useState('')
-
-  useEffect(() => {
-    getAllWriteups()
-      .then(setPosts)
-      .catch(() => setPosts([]))
-  }, [])
-
-  const filteredPosts = useMemo(() => {
-    const term = query.trim().toLowerCase()
-    if (!term) return posts
-
-    return posts.filter((post) => {
-      const haystack = [
-        post.title,
-        post.category,
-        post.summary,
-        ...(post.tags || []),
-        post.content
-      ]
-        .join(' ')
-        .toLowerCase()
-
-      return haystack.includes(term)
-    })
-  }, [posts, query])
+  const categories = getVaultCategories()
 
   return (
     <section className="page page-vault">
       <MetaTags
         title="Vault"
-        description="An anonymous archive of field notes, writeups, and quiet investigations."
+        description="An anonymous archive of writeups, field notes, and quiet investigations."
       />
 
       <p className="page-intro">
         A silent index of field notes, investigations, and archived observations.
       </p>
 
-      <label className="search-field" htmlFor="vault-search">
-        <span className="visually-hidden">Search the vault</span>
-        <input
-          id="vault-search"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search titles, tags, categories, or content"
-        />
-      </label>
-
-      <div className="archive-list" aria-live="polite">
-        {filteredPosts.map((post) => (
-          <article className="archive-item" key={post.slug}>
-            <Link to={`/writeups/${post.slug}`} className="archive-link">
+      <div className="category-list">
+        {categories.map((category) => (
+          <article className="category-item" key={category.slug}>
+            <Link to={`/vault/${category.slug}/`} className="archive-link">
               <div className="archive-meta">
-                <span>{post.category || 'Archive'}</span>
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span>category</span>
+                <span>{category.count} {category.count === 1 ? 'writeup' : 'writeups'}</span>
               </div>
-              <h2>{post.title}</h2>
-              {post.summary ? <p>{post.summary}</p> : null}
-              {post.tags?.length ? (
-                <div className="tag-row">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="tag-pill">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
+              <h2>{category.title}</h2>
             </Link>
           </article>
         ))}
-
-        {!filteredPosts.length ? (
-          <p className="empty-state">No entries match the current query.</p>
-        ) : null}
+        {!categories.length ? <p className="empty-state">No categories have been indexed.</p> : null}
       </div>
     </section>
   )

@@ -5,13 +5,11 @@ export default function Layout({ children }) {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <Link to="/" className="brand">
+        <Link to="/about" className="brand">
           archive
         </Link>
         <nav className="site-nav" aria-label="Primary">
-          <NavLink to="/" end>
-            vault
-          </NavLink>
+          <a href="#">vault</a>
           <NavLink to="/about">about</NavLink>
         </nav>
       </header>
