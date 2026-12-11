@@ -4,6 +4,9 @@
     <loc>/</loc>
   </url>
   <url>
-    <loc>/about</loc>
+    <loc>/about.html</loc>
+  </url>
+  <url>
+    <loc>/vault.html</loc>
   </url>
 </urlset>

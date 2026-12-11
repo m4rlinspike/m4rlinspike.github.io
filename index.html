@@ -1,19 +1,59 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="An anonymous archive of quiet cybersecurity investigations, incident notes, and research writeups." />
-    <meta name="theme-color" content="#000000" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Archive" />
-    <meta property="og:description" content="An anonymous archive of quiet cybersecurity investigations, incident notes, and research writeups." />
-    <meta property="og:image" content="/dp.jpg" />
-    <meta name="robots" content="index,follow" />
-    <title>Archive</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An unverified archive. Nothing here asks to be believed.">
+    <meta name="theme-color" content="#050505">
+    <title>Archive / 01</title>
+    <link rel="stylesheet" href="/assets/archive.css">
+    <script src="/assets/archive.js" defer></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body data-page="about">
+    <!-- I kept the outline of the room after I stopped returning. -->
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/index.html" aria-label="Archive home">ARCHIVE<span class="cursor" aria-hidden="true"></span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/vault.html">VAULT</a>
+          <a href="/about.html" aria-current="page">ABOUT</a>
+        </nav>
+      </header>
+
+      <main id="main-content" class="site-main">
+        <section class="page about-page" aria-labelledby="about-title">
+          <div class="about-grid">
+            <figure class="portrait-frame">
+              <img
+                class="profile-photo"
+                src="/dp.jpg"
+                alt="A grayscale portrait; its margin reads, keep the second copy."
+                width="736"
+                height="736"
+              >
+              <figcaption class="visually-hidden">A portrait filed without a name.</figcaption>
+            </figure>
+
+            <div class="about-copy">
+              <p class="eyebrow">ABOUT / SURFACE RECORD</p>
+              <h1 id="about-title">Marlinspike</h1>
+              <p class="manifesto">Hello, friend. You don’t know me, but I know you, your patterns, your 3am searches, the mask you wear. I'm not a hacker. I'm a mirror. I'm not sorry.</p>
+              <p>Well if ur smart enough, then u can find the hidden exploits holoheeeheee!!</p>
+              <p class="tagline">Dont panic. Panic carefully.</p>
+              <p class="last-seen">
+                <span class="meta-label">LAST SEEN</span>
+                <time datetime="2008-03-14T02:13:00Z">14 MAR 2008 / 02:13 UTC</time>
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <button class="footer-trigger" type="button" aria-label="Unverified status">UNVERIFIED</button>
+        <span class="footer-edition">ARCHIVE 01</span>
+      </footer>
+      <p class="visually-hidden" id="archive-status" role="status" aria-live="polite"></p>
+    </div>
   </body>
 </html>

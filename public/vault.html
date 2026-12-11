@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A numbered index of fragments, notes, and absences.">
+    <meta name="theme-color" content="#050505">
+    <title>Vault / Archive</title>
+    <link rel="stylesheet" href="/assets/archive.css">
+    <script src="/assets/archive.js" defer></script>
+  </head>
+  <body data-page="vault">
+    <!-- The ninth number is not missing. It is waiting for a witness. -->
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/index.html" aria-label="Archive home">ARCHIVE<span class="cursor" aria-hidden="true"></span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/vault.html" aria-current="page">VAULT</a>
+          <a href="/about.html">ABOUT</a>
+        </nav>
+      </header>
+
+      <main id="main-content" class="site-main">
+        <section class="page vault-page" aria-labelledby="vault-title">
+          <p class="eyebrow">CATALOG / 000—009</p>
+          <h1 id="vault-title">Vault</h1>
+          <p class="page-intro">Ten records, filed by a hand that stopped signing. Open what is available. The rest will wait.</p>
+
+          <div class="progress-panel">
+            <div class="progress-heading">
+              <span class="meta-label">RECORDS FOUND</span>
+              <span id="progress-label">0 / 9</span>
+            </div>
+            <progress id="archive-progress" max="9" value="0" aria-label="Records found"></progress>
+          </div>
+
+          <div class="record-index" id="record-index" aria-label="Archive records"></div>
+          <p class="vault-note">Redactions respond to hover, focus, or click. Keys are kept in the preceding record.</p>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <button class="footer-trigger" type="button" aria-label="Unverified status">UNVERIFIED</button>
+        <span class="footer-edition">ARCHIVE 01</span>
+      </footer>
+      <p class="visually-hidden" id="archive-status" role="status" aria-live="polite"></p>
+    </div>
+  </body>
+</html>

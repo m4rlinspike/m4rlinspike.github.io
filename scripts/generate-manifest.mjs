@@ -114,7 +114,8 @@ const writeups = []
 const categoryDirs = readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => ({ name: entry.name, directory: path.join(root, entry.name) }))
-  .filter(({ directory }) => readdirSync(directory, { withFileTypes: true }).some((entry) => entry.isFile() && /\.md$/i.test(entry.name)))
+  .filter(({ name, directory }) => name !== 'docs'
+    && readdirSync(directory, { withFileTypes: true }).some((entry) => entry.isFile() && /\.md$/i.test(entry.name)))
   .sort((a, b) => a.name.localeCompare(b.name))
 
 for (const { name: category, directory: categoryDir } of categoryDirs) {
