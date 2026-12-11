@@ -267,6 +267,13 @@ input {
   font-weight: 500;
 }
 
+.tagline {
+  opacity: 0.6;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 1.5rem;
+}
+
 .role,
 .post-meta {
   color: var(--muted);

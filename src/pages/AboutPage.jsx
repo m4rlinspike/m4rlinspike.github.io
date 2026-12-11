@@ -17,6 +17,9 @@ export default function AboutPage() {
           <p>
             Well if ur smart enough, then u can find the hidden exploits holoheeeheee!!
           </p>
+          <p className="tagline">
+            Dont panic. Panic carefully.
+          </p>
         </div>
       </div>
     </section>
